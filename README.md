@@ -4,7 +4,7 @@ Portfólio web desenvolvido para apresentar os meus projetos em **Engenharia da 
 
 ---
 
-##  Destaques do Projeto
+##  💡 Destaques do Projeto
 
 * **Navegação fluida e barra fixa:** `<nav>` com efeito *glassmorphism* (`backdrop-filter`), sombra subtil ao rolar a página e atualização automática do item ativo (`active`) conforme a secção visível, sem ficar preso no rodapé.
 * **Filtro de projetos com animação:** suporte a múltiplas categorias separadas por espaço no `data-category` (ex.: `data-category="videos arduino"`) e animação de entrada em cascata a cada clique nos filtros.
