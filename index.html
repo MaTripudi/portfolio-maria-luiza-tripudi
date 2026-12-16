@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio profissional de Maria Luiza Tripudi, estudante de Engenharia da Computação e Técnica em Desenvolvimento de Sistemas.">
+    <meta name="theme-color" content="#f3f5f8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237f00ff'/%3E%3Cpath d='M24 20v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3h6a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4h6zm4 0h8v-2h-8v2zm-10 13h28v-3H18v3z' fill='%23ffffff'/%3E%3C/svg%3E">
     <title>Portfólio Profissional | Maria Luiza Tripudi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <div class="container">
-        <nav>
-            <a href="#home" class="logo"">Portfólio<b>.</b></a>
+        <nav aria-label="Navegação principal">
+            <a href="#home" class="logo">Portfólio<b>.</b></a>
             <ul class="navItems">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#sobre">Sobre</a></li>
@@ -32,31 +38,35 @@
             </div>
         </nav>
 
+        <!-- Conteúdo principal do portfólio -->
+        <main id="main-content">
         <div class="wrapper" id="home">
             <div class="cols cols0">
                 <span class="topline">Olá!</span>
                 <h1>Eu sou <span class="multiText"></span></h1>
-                <p>Graduanda em Engenharia da Computação e Técnica em Desenvolvimento de Sistemas, com atuação em desenvolvimento de software, análise de dados com Power BI, manutenção de hardware e prototipagem com Arduino.</p>
-                <div class="btns">
-                    <a href="docs/CURRICULO-MARIA_LUIZA_TRIPUDI-ATUALIZADO.pdf" download="Curriculo_Maria_Luiza_Tripudi.pdf" class="btn-link">
-                        <button type="button" class="btn-cv">
-                            <i class="fas fa-download"></i>
-                            <span>Download CV</span>
-                        </button>
-                    </a>
-                    <a href="mailto:ma.tripudi@gmail.com" class="btn-link">
-                        <button type="button" class="btn-contato">
-                            <i class="far fa-envelope"></i>
-                            <span>Contato</span>
-                        </button>
-                    </a>
+                <p>Graduanda em Engenharia da Computação e Técnica em Desenvolvimento de Sistemas, com atuação em desenvolvimento de software, análise de dados com Power BI, manutenção de hardware e prototipagem com Arduino.</p>       
+                
+            <div class="btns">
+                <a href="docs/CURRICULO-MARIA_LUIZA_TRIPUDI-ATUALIZADO.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-link btn-action btn-cv">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    <span>Currículo</span>
+                </a>
+
+                <a href="#contato" class="btn-link btn-action btn-contato">
+                    <i class="far fa-envelope" aria-hidden="true"></i>
+                    <span>Contato</span>
+                </a>
             </div>
+
             </div>
 
             <div class="cols cols1">
                 <div class="imgbox">
-                    <img id="splash" src="img/splash_fundo.png" alt="Elemento decorativo de fundo">
-                    <img src="img/foto_profissional_sem_fundo.png" alt="Foto profissional">
+                    <img id="splash" src="img/splash_fundo.png" alt="" aria-hidden="true">
+                    <img src="img/foto_profissional_sem_fundo.png" alt="Retrato profissional de Maria Luiza Tripudi" fetchpriority="high">
                 </div>
             </div>
         </div>
@@ -141,35 +151,59 @@
             </div>
 
             <div class="filter-btns">
-                <button type="button" class="filter-btn active" data-filter="all">Todos</button>
-                <button type="button" class="filter-btn" data-filter="web">Web</button>
-                <button type="button" class="filter-btn" data-filter="arduino">C++ &amp; Arduino</button>
-                <button type="button" class="filter-btn" data-filter="tcc">TCC</button>
-                <button type="button" class="filter-btn" data-filter="comunitario">Comunitário</button>
-                <button type="button" class="filter-btn" data-filter="videos">Vídeos</button>
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+                <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+                <button type="button" class="filter-btn" data-filter="arduino" aria-pressed="false">C++ &amp; Arduino</button>
+                <button type="button" class="filter-btn" data-filter="tcc" aria-pressed="false">TCC</button>
+                <button type="button" class="filter-btn" data-filter="comunitario" aria-pressed="false">Comunitário</button>
+                <button type="button" class="filter-btn" data-filter="videos" aria-pressed="false">Vídeos</button>
+
+                <span class="filter-counter" aria-live="polite">
+                    <strong id="project-count">11</strong> projetos
+                </span>
+
             </div>
 
             <div class="projects-grid">
-                <!-- 1. CONTROLE DE ACESSO AIR-GAPPED 2FA + AUDITORIA PYTHON -->
+                <!-- Projeto: Controle de Acesso Air-Gapped e Auditoria -->
                 <article class="project-card" data-category="arduino">
-                    <div class="project-thumb">
-                        <img src="img/controle-acesso-2fa-airgapped.jpg" alt="Sistema de Controle de Acesso Air-Gapped com 2FA RFID e Teclado em Arduino UNO">
+                    
+                    <div class="project-thumb project-thumb-placeholder project-thumb-placeholder--security">
+                        <div class="placeholder-visual">
+                            <span class="placeholder-orbit"></span>
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="placeholder-status">
+                            <span class="status-dot"></span>
+                            EM BREVE
+                        </span>
                     </div>
+
                     <div class="project-body">
                         <span class="project-cat">C++ &amp; Arduino • 2FA • Python</span>
                         <h3>Controle de Acesso Air-Gapped (2FA) &amp; Auditoria</h3>
                         <p>Sistema autônomo isolado da rede com autenticação dupla (RFID MFRC522 + PIN 4x4), auto-lock por passagem (HC-SR04 + servo SG90), bloqueio após 3 falhas e auditoria em Python (<code>audit_log.csv</code>).</p>
                         <div class="project-links">
-                            <a href="https://github.com/MaTripudi" target="_blank" rel="noopener noreferrer">Repositório <i class="fab fa-github"></i></a>
+                            <a href="https://github.com/MaTripudi/air-gapped-2fa-access-control" target="_blank" rel="noopener noreferrer">Repositório <i class="fab fa-github"></i></a>
                         </div>
                     </div>
                 </article>
 
-                <!-- 2. BALL AND BEAM PID -->
+                <!-- Projeto: Ball and Beam com controle PID -->
                 <article class="project-card" data-category="arduino">
-                    <div class="project-thumb">
-                        <img src="img/ball-and-beam.jpg" alt="Protótipo Ball and Beam PID Controller com Arduino UNO">
+                    
+                    <div class="project-thumb project-thumb-placeholder project-thumb-placeholder--pid">
+                        <div class="placeholder-visual">
+                            <span class="placeholder-beam"></span>
+                            <span class="placeholder-ball"></span>
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <span class="placeholder-status">
+                            <span class="status-dot"></span>
+                            EM BREVE
+                        </span>
                     </div>
+
                     <div class="project-body">
                         <span class="project-cat">C++ &amp; Arduino • PID</span>
                         <h3>Ball and Beam PID Controller</h3>
@@ -183,7 +217,7 @@
                 <!-- VÍDEO: CONTROLE DE ACESSO E SEGURANÇA FÍSICA DE RACK -->
                 <article class="project-card video-card" data-category="videos arduino">
                     <a href="https://lnkd.in/p/de4dZ_aC" target="_blank" rel="noopener noreferrer" class="project-thumb video-thumb">
-                        <img src="img/prototipo-de-controle-de-acesso-e-seguranca-fisica-para-infraestrutura-de-ti.png" alt="Demonstração em vídeo do Protótipo de Controle de Acesso e Segurança Física para Infraestrutura de TI">
+                        <img loading="lazy" decoding="async" src="img/prototipo-de-controle-de-acesso-e-seguranca-fisica-para-infraestrutura-de-ti.png" alt="Demonstração em vídeo do Protótipo de Controle de Acesso e Segurança Física para Infraestrutura de TI">
                         <span class="video-play-badge"><i class="fas fa-play"></i> Ver vídeo</span>
                     </a>
                     <div class="project-body">
@@ -197,11 +231,11 @@
                     </div>
                 </article>
 
-                <!-- 4. PROJETO TCC: ANBRUMAH -->
+                <!-- Projeto de conclusão de curso: ANBRUMAH -->
                 <article class="project-card project-card-tcc" data-category="tcc">
                     <div class="project-thumb-showcase">
-                        <img src="img/anbrumah-maquete.png" alt="Maquete e portal do sistema ANBRUMAH" class="thumb-main">
-                        <img src="img/anbrumah-botao.png" alt="Botão de pânico físico do sistema ANBRUMAH" class="thumb-inset">
+                        <img loading="lazy" decoding="async" src="img/anbrumah-maquete.png" alt="Maquete e portal do sistema ANBRUMAH" class="thumb-main">
+                        <img loading="lazy" decoding="async" src="img/anbrumah-botao.png" alt="Botão de pânico físico do sistema ANBRUMAH" class="thumb-inset">
                         <span class="project-thumb-tag">TCC • Hardware &amp; Portal</span>
                     </div>
 
@@ -233,10 +267,10 @@
                     </div>
                 </article>
 
-                <!-- 9. VÍDEO: ELETRÔNICA NA PRÁTICA (BANCADA) -->
+                <!-- Demonstração em vídeo: eletrônica na prática -->
                 <article class="project-card video-card" data-category="videos arduino">
                     <a href="https://lnkd.in/p/dKTSnhqp" target="_blank" rel="noopener noreferrer" class="project-thumb video-thumb">
-                        <img src="img/thumbnail-lanterna-bancada.jpg" alt="Eletrônica na prática: montagem do protótipo da lanterna na bancada">
+                        <img loading="lazy" decoding="async" src="img/thumbnail-lanterna-bancada.jpg" alt="Eletrônica na prática: montagem do protótipo da lanterna na bancada">
                         <span class="video-play-badge"><i class="fas fa-play"></i> Ver vídeo</span>
                     </a>
                     <div class="project-body">
@@ -252,7 +286,7 @@
                 <!-- VÍDEO: JOGO DE MEMÓRIA ESTILO GÊNIO (ARDUINO) -->
                 <article class="project-card video-card" data-category="videos arduino">
                     <a href="https://lnkd.in/p/dG_tu3NQ" target="_blank" rel="noopener noreferrer" class="project-thumb video-thumb">
-                        <img src="img/thumbnail-genius-arduino.jpeg" alt="Demonstração em vídeo do jogo de memória estilo Gênius com Arduino">
+                        <img loading="lazy" decoding="async" src="img/thumbnail-genius-arduino.jpeg" alt="Demonstração em vídeo do jogo de memória estilo Gênius com Arduino">
                         <span class="video-play-badge"><i class="fas fa-play"></i> Ver vídeo</span>
                     </a>
                     <div class="project-body">
@@ -260,22 +294,23 @@
                         <h3>Jogo de Memória Estilo Gênius (Arduino)</h3>
                         <p>Otimização de hardware com multiplexagem de pinos (<code>pinMode</code> dinâmico entre LED e botão), controle de debouncing e frequências sonoras no buzzer.</p>
                         <div class="project-links">
+                            <a href="https://github.com/MaTripudi/arduino-genius-3-botoes" target="_blank" rel="noopener noreferrer">Repositório <i class="fab fa-github"></i></a>
                             <a href="https://lnkd.in/p/dG_tu3NQ" target="_blank" rel="noopener noreferrer">Assistir vídeo <i class="fas fa-play-circle"></i></a>
                         </div>
                     </div>
                 </article>
 
-                <!-- 5. BUSCADOR DE MÚSICAS -->
+                <!-- Projeto web: buscador de músicas -->
                 <article class="project-card" data-category="web">
                     <div class="project-thumb">
-                        <img src="img/music_finder-consulta_de_musicas_via_ap_itunes.png" alt="Music Finder - Consulta de Músicas via API iTunes">
+                        <img loading="lazy" decoding="async" src="img/music_finder-consulta_de_musicas_via_ap_itunes.png" alt="Music Finder - Consulta de Músicas via API iTunes">
                     </div>
                     <div class="project-body">
                         <span class="project-cat">Desenvolvimento Web</span>
                         <h3>Buscador de Músicas (PHP + iTunes API)</h3>
                         <p>Aplicação web construída com PHP e Bootstrap consumindo a API do iTunes para pesquisa dinâmica de músicas e álbuns.</p>
                         <div class="project-links">
-                            <a href="https://github.com/MaTripudi" target="_blank" rel="noopener noreferrer">GitHub <i class="fab fa-github"></i></a>
+                            <a href="https://github.com/MaTripudi/Consulta_Musicas_API_iTunes" target="_blank" rel="noopener noreferrer">GitHub <i class="fab fa-github"></i></a>
                         </div>
                     </div>
                 </article>
@@ -283,7 +318,7 @@
                 <!-- PORTAL WEB: ANBRUMAH -->
                 <article class="project-card" data-category="web">
                     <div class="project-thumb">
-                        <img src="img/portal-web-anbrumah.png" alt="Portal web e interface do sistema ANBRUMAH">
+                        <img loading="lazy" decoding="async" src="img/portal-web-anbrumah.png" alt="Portal web e interface do sistema ANBRUMAH">
                     </div>
                     <div class="project-body">
                         <span class="project-cat">Web • Projeto ANBRUMAH (ETEC)</span>
@@ -296,10 +331,10 @@
                     </div>
                 </article>
 
-                <!-- 6. MUSEU NACIONAL -->
+                <!-- Projeto web: Museu Nacional -->
                 <article class="project-card" data-category="web">
                     <div class="project-thumb">
-                        <img src="img/museu-nacional.png" alt="Preview do projeto Museu Nacional">
+                        <img loading="lazy" decoding="async" src="img/museu-nacional.png" alt="Preview do projeto Museu Nacional">
                     </div>
                     <div class="project-body">
                         <span class="project-cat">Web • HTML, CSS &amp; JS</span>
@@ -312,10 +347,10 @@
                     </div>
                 </article>
 
-                <!-- 7. ODS 5 -->
+                <!-- Projeto web: ODS 5 — Igualdade de Gênero -->
                 <article class="project-card" data-category="web">
                     <div class="project-thumb">
-                        <img src="img/ods5.png" alt="Preview do projeto ODS 5 - Igualdade de Gênero">
+                        <img loading="lazy" decoding="async" src="img/ods5.png" alt="Preview do projeto ODS 5 - Igualdade de Gênero">
                     </div>
                     <div class="project-body">
                         <span class="project-cat">Web • HTML &amp; CSS</span>
@@ -328,10 +363,10 @@
                     </div>
                 </article>
 
-                <!-- 8. PROJETO COMUNITÁRIO: AMIGOS DO NOEL -->
+                <!-- Ação comunitária: Amigos do Noel -->
                 <article class="project-card" data-category="comunitario">
                     <div class="project-thumb">
-                        <img src="img/amigos-do-noel.jpg" alt="Ação comunitária Amigos do Noel em Araçatuba">
+                        <img loading="lazy" decoding="async" src="img/amigos-do-noel.jpg" alt="Ação comunitária Amigos do Noel em Araçatuba">
                     </div>
                     <div class="project-body">
                         <span class="project-cat">Comunitário • Voluntariado</span>
@@ -362,7 +397,7 @@
                             ETEC / CPS • Técnico em Dev. de Sistemas (2024)
                         </span>
 
-                        <img src="img/certificados/certificado-do-curso-tecnico-desenvolvimento-de-sistemas.png" alt="Diploma de Técnica em Desenvolvimento de Sistemas - ETEC de Cotia / Centro Paula Souza" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-do-curso-tecnico-desenvolvimento-de-sistemas.png" alt="Diploma de Técnica em Desenvolvimento de Sistemas - ETEC de Cotia / Centro Paula Souza" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -371,7 +406,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -389,7 +424,7 @@
                             BluePex® Certified Cybersecuri... • 2 páginas
                         </span>
 
-                        <img src="img/certificados/certificado-bluepex/certificado-bluepex_certified_cybersecurity_framework_professional_page-0001.jpg" alt="Certificado BluePex Certified Cybersecurity Framework Professional - Página 1" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-bluepex/certificado-bluepex_certified_cybersecurity_framework_professional_page-0001.jpg" alt="Certificado BluePex Certified Cybersecurity Framework Professional - Página 1" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -398,7 +433,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -410,13 +445,13 @@
                 </article>
 
                 <!-- 2. UniSALESIANO - Imersão Power BI -->
-                <article class="cert-viewer-card" data-pages='["img/certificados/certificado-unisalesiano-imersão_power_bi.jpg"]' data-index="0">
+                <article class="cert-viewer-card" data-pages='["img/certificados/certificado-unisalesiano-imersao_power_bi.jpg"]' data-index="0">
                     <div class="cert-stage">
                         <span class="cert-badge" title="Imersão Análise de Dados e Criação de Estratégias com Dashboards Interativos Utilizando o Power BI">
                             UniSALESIANO • Power BI (16h)
                         </span>
 
-                        <img src="img/certificados/certificado-unisalesiano-imersão_power_bi.jpg" alt="Certificado Imersão Power BI - UniSALESIANO" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-unisalesiano-imersao_power_bi.jpg" alt="Certificado Imersão Power BI - UniSALESIANO" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -425,7 +460,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -443,7 +478,7 @@
                             Fundação Bradesco • HTML &amp; CSS (24h)
                         </span>
 
-                        <img src="img/certificados/certificado-html_e_css_na_prática.jpg" alt="Certificado HTML e CSS na Prática - Fundação Bradesco" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-html_e_css_na_prática.jpg" alt="Certificado HTML e CSS na Prática - Fundação Bradesco" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -452,7 +487,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -470,7 +505,7 @@
                             EF SET • Inglês A2 (34/100)
                         </span>
 
-                        <img src="img/certificados/certificado-ef_set_certificate.jpg" alt="Certificado de Inglês EF SET" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-ef_set_certificate.jpg" alt="Certificado de Inglês EF SET" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -479,7 +514,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -497,7 +532,7 @@
                             AC International • IA &amp; SAP (4h)
                         </span>
 
-                        <img src="img/certificados/certificado-humano_anti-algoritmo.png" alt="Certificado Humano Anti-Algoritmo - AC International Group, GACINT University e UniSALESIANO" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-humano_anti-algoritmo.png" alt="Certificado Humano Anti-Algoritmo - AC International Group, GACINT University e UniSALESIANO" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -506,7 +541,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -524,7 +559,7 @@
                             Fundação Bradesco • Web (2h)
                         </span>
 
-                        <img src="img/certificados/certificado-crie_um_site_simples_usando_html_css_e_javascript.PNG" alt="Certificado Crie um Site Simples usando HTML, CSS e JavaScript" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-crie_um_site_simples_usando_html_css_e_javascript.PNG" alt="Certificado Crie um Site Simples usando HTML, CSS e JavaScript" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -533,7 +568,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -551,7 +586,7 @@
                             Sebrae-SP • Crie Games (2h)
                         </span>
 
-                        <img src="img/certificados/certificado-crie_games_palestra.jpg" alt="Certificado Crie Games Palestra - Sebrae-SP" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-crie_games_palestra.jpg" alt="Certificado Crie Games Palestra - Sebrae-SP" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -560,7 +595,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -572,13 +607,13 @@
                 </article>
 
                 <!-- 8. XIX Olimpíada Brasileira de Biologia (OBB) -->
-                <article class="cert-viewer-card" data-pages='["img/certificados/certificado-particiação_19_obb.jpg"]' data-index="0">
+                <article class="cert-viewer-card" data-pages='["img/certificados/certificado-participacao_19_obb.jpg"]' data-index="0">
                     <div class="cert-stage">
                         <span class="cert-badge" title="Certificado de Participação - XIX Olimpíada Brasileira de Biologia">
                             XIX OBB • Participação (2023)
                         </span>
 
-                        <img src="img/certificados/certificado-particiação_19_obb.jpg" alt="Certificado de Participação na XIX Olimpíada Brasileira de Biologia" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-participacao_19_obb.jpg" alt="Certificado de Participação na XIX Olimpíada Brasileira de Biologia" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -587,7 +622,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -605,7 +640,7 @@
                             UniSALESIANO • Quermesse (4h)
                         </span>
 
-                        <img src="img/certificados/certificado-unisalesiano-quadrilha_quermesse_2026.jpg" alt="Certificado Quermesse UniSALESIANO 2026" class="cert-page-img">
+                        <img loading="lazy" decoding="async" src="img/certificados/certificado-unisalesiano-quadrilha_quermesse_2026.jpg" alt="Certificado Quermesse UniSALESIANO 2026" class="cert-page-img">
 
                         <button type="button" class="cert-nav-btn cert-prev" aria-label="Página anterior">
                             <i class="fas fa-chevron-left"></i>
@@ -614,7 +649,7 @@
                             <i class="fas fa-chevron-right"></i>
                         </button>
 
-                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado">
+                        <button type="button" class="cert-expand-btn" aria-label="Expandir certificado" aria-expanded="false">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
@@ -636,7 +671,10 @@
             </div>
 
             <div class="contact-cards">
-                <a href="mailto:ma.tripudi@gmail.com" class="contact-item">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=ma.tripudi%40gmail.com&su=Contato%20pelo%20portf%C3%B3lio&body=Ol%C3%A1%2C%20Maria%20Luiza!%0A%0AConheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item">
                     <i class="fas fa-envelope"></i>
                     <span>E-mail</span>
                     <strong>ma.tripudi@gmail.com</strong>
@@ -664,21 +702,30 @@
             </div>
         </section>
 
-        <footer class="footer">
-            <p>Feito por Maria Luiza Tripudi • Araçatuba - SP</p>
+        </main>
+
+        <!-- Rodapé -->
+        
+        <footer class="site-footer">
+            <p>© 2026 Maria Luiza Tripudi Cruz. Todos os direitos reservados.</p>
+
+            <a href="#home" class="back-to-top">
+                Voltar ao topo ↑
+            </a>
         </footer>
+
     </div>
 
     <!-- MODAL PARA AMPLIAR CERTIFICADO -->
-    <div id="certModal" class="cert-modal" aria-hidden="true">
+    <div id="certModal" class="cert-modal" role="dialog" aria-modal="true" aria-label="Visualizador de certificado" aria-hidden="true">
         <button type="button" class="cert-modal-close" id="closeCertModal" aria-label="Fechar certificado">&times;</button>
         <button type="button" class="cert-modal-arrow cert-modal-prev" id="modalPrevPage" aria-label="Página anterior">&lsaquo;</button>
-        <img id="certModalImg" src="" alt="Certificado ampliado">
+        <img loading="lazy" decoding="async" id="certModalImg" src="" alt="Certificado ampliado">
         <button type="button" class="cert-modal-arrow cert-modal-next" id="modalNextPage" aria-label="Próxima página">&rsaquo;</button>
     </div>
 
-    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
-    <script src="script.js"></script>
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js" defer></script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Efeito de digitação (Typed.js)
+    // 1. Apresentação inicial: efeito de digitação
     if (typeof Typed !== 'undefined' && document.querySelector('.multiText')) {
         new Typed('.multiText', {
             strings: ['Dev Web', 'Eng. Computação', 'Programadora', 'Robótica', 'Hardware & IoT'],
@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Filtro de Projetos (suporta múltiplas categorias + animação a cada clique)
+    // 2. Projetos: filtros por categoria e animação de entrada
     const filterButtons = document.querySelectorAll('#projetos .filter-btn');
     const projectCards = document.querySelectorAll('#projetos .projects-grid .project-card');
 
@@ -30,8 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-            filterButtons.forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
+            filterButtons.forEach((button) => {
+                const isActive = button === btn;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
 
             const filter = (btn.getAttribute('data-filter') || 'all').toLowerCase().trim();
             const visibleCards = [];
@@ -59,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Visualizador e Modal de Certificados
+    // 3. Certificações: navegação entre páginas e modal ampliado
     const certCards = document.querySelectorAll('.cert-viewer-card');
     const certModal = document.getElementById('certModal');
     const certModalImg = document.getElementById('certModalImg');
@@ -68,11 +71,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalNextPage = document.getElementById('modalNextPage');
 
     let activeCard = null;
+    let modalTrigger = null;
+
+    // Lê as páginas com segurança para evitar que um atributo inválido interrompa o script.
+    function getCardPages(card) {
+        try {
+            const pages = JSON.parse(card.getAttribute('data-pages') || '[]');
+            return Array.isArray(pages) ? pages.filter((page) => typeof page === 'string') : [];
+        } catch (error) {
+            console.warn('Não foi possível interpretar as páginas deste certificado.', error);
+            return [];
+        }
+    }
 
     function syncModalWithCard(card) {
         if (!certModal || !certModalImg || !card) return;
 
-        const pages = JSON.parse(card.getAttribute('data-pages') || '[]');
+        const pages = getCardPages(card);
         const index = Number(card.getAttribute('data-index') || 0);
         certModalImg.src = pages[index] || '';
 
@@ -82,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderCardPage(card) {
-        const pages = JSON.parse(card.getAttribute('data-pages') || '[]');
+        const pages = getCardPages(card);
         let index = Number(card.getAttribute('data-index') || 0);
         if (!pages.length) return;
 
@@ -114,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (prevBtn) {
             prevBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const pages = JSON.parse(card.getAttribute('data-pages') || '[]');
+                const pages = getCardPages(card);
                 if (!pages.length) return;
                 let idx = Number(card.getAttribute('data-index') || 0);
                 idx = (idx - 1 + pages.length) % pages.length;
@@ -126,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nextBtn) {
             nextBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const pages = JSON.parse(card.getAttribute('data-pages') || '[]');
+                const pages = getCardPages(card);
                 if (!pages.length) return;
                 let idx = Number(card.getAttribute('data-index') || 0);
                 idx = (idx + 1) % pages.length;
@@ -139,9 +154,12 @@ document.addEventListener('DOMContentLoaded', () => {
             expandBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 activeCard = card;
+                modalTrigger = expandBtn;
+                expandBtn.setAttribute('aria-expanded', 'true');
                 syncModalWithCard(card);
                 certModal.classList.add('is-open');
                 certModal.setAttribute('aria-hidden', 'false');
+                if (closeCertModal) closeCertModal.focus();
             });
         }
     });
@@ -149,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalPrevPage) {
         modalPrevPage.addEventListener('click', () => {
             if (!activeCard) return;
-            const pages = JSON.parse(activeCard.getAttribute('data-pages') || '[]');
+            const pages = getCardPages(activeCard);
             if (!pages.length) return;
             let idx = Number(activeCard.getAttribute('data-index') || 0);
             idx = (idx - 1 + pages.length) % pages.length;
@@ -161,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalNextPage) {
         modalNextPage.addEventListener('click', () => {
             if (!activeCard) return;
-            const pages = JSON.parse(activeCard.getAttribute('data-pages') || '[]');
+            const pages = getCardPages(activeCard);
             if (!pages.length) return;
             let idx = Number(activeCard.getAttribute('data-index') || 0);
             idx = (idx + 1) % pages.length;
@@ -176,6 +194,12 @@ document.addEventListener('DOMContentLoaded', () => {
         certModal.setAttribute('aria-hidden', 'true');
         certModalImg.src = '';
         activeCard = null;
+
+        if (modalTrigger) {
+            modalTrigger.setAttribute('aria-expanded', 'false');
+            modalTrigger.focus();
+            modalTrigger = null;
+        }
     }
 
     if (closeCertModal) {
@@ -196,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 4. Sombra sutil na nav + botão Voltar ao topo
+    // 4. Navegação: sombra da barra e botão de voltar ao topo
     const mainNav = document.querySelector('nav');
     const backToTopBtn = document.getElementById('backToTopBtn');
 
@@ -212,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Destaca o link da navbar correspondente à seção atual sem travar no rodapé
+    // 5. Acessibilidade da navegação: destaca a seção atual
     const navLinks = document.querySelectorAll('.navItems a');
     const sections = Array.from(document.querySelectorAll('#home, #sobre, #projetos, #certificacoes, #contato'));
 
@@ -266,4 +290,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     handleScroll();
+});
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+const projectCount = document.getElementById('project-count');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+
+        // Atualiza botão ativo
+        filterButtons.forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+        });
+
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+
+        // Filtra os projetos
+        let visibleCount = 0;
+
+        projectCards.forEach(card => {
+            const categories = card.dataset.category.split(' ');
+
+            const shouldShow =
+                filter === 'all' || categories.includes(filter);
+
+            card.style.display = shouldShow ? '' : 'none';
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+        });
+
+        // Atualiza contador
+        projectCount.textContent = visibleCount;
+    });
 });
