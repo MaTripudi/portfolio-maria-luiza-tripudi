@@ -1727,3 +1727,43 @@ nav {
     color: #7f00ff;
     font-weight: 700;
 }
+
+
+/* Seletor de idioma */
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 9px 15px;
+  border: 1px solid rgba(127, 0, 255, 0.25);
+  border-radius: 50px;
+
+  background: transparent;
+  color: inherit;
+
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.language-toggle:hover {
+  background: rgba(127, 0, 255, 0.06);
+  border-color: #7f00ff;
+}
+
+.language-toggle svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .language-toggle {
+    margin-left: auto;
+  }
+}
