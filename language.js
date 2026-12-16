@@ -19,7 +19,7 @@ function setLanguage(lang) {
   translateNode(document.body, english);
   document.documentElement.lang = english ? 'en' : 'pt-br';
   const button = document.getElementById('languageToggle');
-  if (button) { button.textContent = english ? '🇧🇷 PT' : '🇺🇸 EN'; button.setAttribute('aria-pressed', String(english)); button.setAttribute('aria-label', english ? 'Mudar idioma para português' : 'Switch language to English'); }
+  if (button) {     const label = button.querySelector('.language-label');      if (label) {         label.textContent = english ? 'Português' : 'English';     }      button.setAttribute('aria-pressed', String(english));      button.setAttribute(         'aria-label',         english             ? 'Mudar idioma para português'             : 'Switch language to English'     ); }
   document.title = english ? 'Professional Portfolio | Maria Luiza Tripudi' : 'Portfólio Profissional | Maria Luiza Tripudi';
   current = lang;
   try { localStorage.setItem('portfolio-language', lang); } catch (_) {}
