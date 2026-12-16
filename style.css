@@ -1728,42 +1728,60 @@ nav {
     font-weight: 700;
 }
 
-
-/* Seletor de idioma */
+/* Seletor de idioma - estilo minimalista */
 .language-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 
-  padding: 9px 15px;
-  border: 1px solid rgba(127, 0, 255, 0.25);
-  border-radius: 50px;
+    flex: 0 0 auto;
+    padding: 9px 15px;
 
-  background: transparent;
-  color: inherit;
+    background: #fff;
+    color: #252525;
 
-  font-family: inherit;
-  font-size: .82rem;
-  font-weight: 500;
+    border: 1px solid rgba(61, 83, 95, 0.35);
+    border-radius: 50px;
 
-  cursor: pointer;
-  transition: all .25s ease;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.language-toggle .language-icon {
+    font-size: 17px;
+}
+
+.language-toggle .language-label {
+    white-space: nowrap;
+}
+
+.language-toggle .language-arrow {
+    font-size: 11px;
+    margin-left: 3px;
+    transition: transform .25s ease;
 }
 
 .language-toggle:hover {
-  background: rgba(127, 0, 255, 0.06);
-  border-color: #7f00ff;
+    border-color: #7f00ff;
+    background: #faf7ff;
 }
 
-.language-toggle svg {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
+.language-toggle:hover .language-arrow {
+    transform: translateY(2px);
+}
+
+.language-toggle:focus-visible {
+    outline: 2px solid #7f00ff;
+    outline-offset: 3px;
 }
 
 @media (max-width: 900px) {
-  .language-toggle {
-    margin-left: auto;
-  }
+    .language-toggle {
+        margin-left: auto;
+    }
 }
