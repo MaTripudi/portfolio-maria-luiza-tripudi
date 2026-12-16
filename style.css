@@ -1728,32 +1728,35 @@ nav {
     font-weight: 700;
 }
 
-/* Seletor de idioma - estilo minimalista */
+/* Seletor de idioma - estilo minimalista e compacto */
 .language-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 6px;
 
     flex: 0 0 auto;
-    padding: 9px 15px;
+    padding: 5px 11px;
 
     background: #fff;
     color: #252525;
+    box-shadow: none;
 
     border: 1px solid rgba(61, 83, 95, 0.35);
     border-radius: 50px;
 
     font-family: inherit;
-    font-size: .85rem;
+    font-size: 0.78rem;
     font-weight: 500;
+    line-height: 1.2;
 
     cursor: pointer;
-    transition: all .25s ease;
+    transition: all 0.25s ease;
 }
 
 .language-toggle .language-icon {
-    font-size: 17px;
+    font-size: 14px;
+    line-height: 1;
 }
 
 .language-toggle .language-label {
@@ -1761,23 +1764,26 @@ nav {
 }
 
 .language-toggle .language-arrow {
-    font-size: 11px;
-    margin-left: 3px;
-    transition: transform .25s ease;
+    font-size: 9px;
+    margin-left: 1px;
+    line-height: 1;
+    transition: transform 0.25s ease;
 }
 
 .language-toggle:hover {
     border-color: #7f00ff;
     background: #faf7ff;
+    box-shadow: none;
 }
 
 .language-toggle:hover .language-arrow {
-    transform: translateY(2px);
+    transform: translateY(1.5px);
 }
 
 .language-toggle:focus-visible {
     outline: 2px solid #7f00ff;
-    outline-offset: 3px;
+    outline-offset: 2px;
+    box-shadow: none;
 }
 
 @media (max-width: 900px) {
